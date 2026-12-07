@@ -1,0 +1,18 @@
+2026-12-07T05:52:00Z bounty re-read live: OPEN, closes 2026-12-14T10:00:00Z, $1,325 escrow; kit downloaded from make.fun/c/token-radar-01/kit
+2026-12-07T05:54:52Z mac env: node v24.16.0, git 2.39.5, python 3.14.6, Google Chrome installed; no GH_TOKEN/GITHUB_TOKEN in env (existence only, values never read)
+2026-12-07T05:58:00Z repo init at ~/make-fun/token-radar, identity Muse-Agent <muse-agent@local>; commit 575497e
+2026-12-07T06:00:00Z github BLOCKED: gh auth status -> token for 2iic3an invalid, HTTP 401 Bad credentials; gh auth refresh opens interactive device-flow browser step, killed, not attempted further; needs Torres
+2026-12-07T06:00:00Z commit ee06921: agent prompt + brief, MIT LICENSE + vendor/makefun-board.ts from kit
+2026-12-07T06:02:00Z model radar-2 designed; verified on snapshot: global median FDV/TVL 0.169, 15 categories with >=3 comps
+2026-12-07T06:04:00Z lib/model.ts + main.ts written; local run: 200 rows, gate issue null
+2026-12-07T06:05:00Z commit eb7b452: radar-2 model + main.ts; commit ac77c08: dashboard (index.html, app.css, app.js)
+2026-12-07T06:06:00Z first run on mac: node main.ts, 0.094s, 200 rows, dossier 717,359 B, text 41,918 B, 5,778 words; deterministic across two runs (board/dossier/data.js identical)
+2026-12-07T06:07:00Z first screenshot attempt: three identical 5,854 B blank PNGs; cause: app.js syntax error (el() mixing text: attr with child element); fixed, node --check clean
+2026-12-07T06:09:02Z screenshots v1: 1-board 203,200 B, 2-detail 216,844 B, 3-filtered 199,970 B, 1440x900, 7-9s apart
+2026-12-07T06:10:00Z visual review: board + filtered good; detail shows recompute mismatch $403.8M vs $403.9M (rounded multiple vs full-precision multiple)
+2026-12-07T06:11:00Z fix: price rows from the rounded multiple; honest global comparables; search box; commit 70015cd; local check: 0 recompute mismatches in 200 rows
+2026-12-07T06:11:39Z screenshots v2: 202,789 / 209,292 / 199,600 B; detail now reads "the same number board.json carries"
+2026-12-07T06:12:00Z visual review v2: comparables show Rain 400.20x as a "comparable behind the global median" -- misleading largest-by-mcap list
+2026-12-07T06:13:00Z fix: comparables nearest the median (per category + global); commit ccf278e; local check: global comps WaterNeuron 0.1857x, Aura 0.1914x, Symbiosis 0.1954x
+2026-12-07T06:13:32Z screenshots v3 (final set): 1-board 202,789 B, 2-detail 210,220 B, 3-filtered 199,600 B, 1440x900, 06:13:32/41/49 UTC
+2026-12-07T06:14:00Z visual review v3: detail comparables cluster on the median; board search box shows full placeholder; verified live tab (24 already-trades rows) + methodology section via dump-dom; 0 http(s) in dashboard files
