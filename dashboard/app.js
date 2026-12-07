@@ -393,10 +393,8 @@
     // The comparables behind the multiple: the category's own live tokens when they priced
     // it, else the largest live-token protocols behind the global median.
     var isCat = row.multiple_source === 'category';
-    var comps = isCat ? (DATA.comparables[cat] || []) : DATA.live.slice(0, 3).map(function (r) {
-      return { name: r.name, mcap_usd: r.mcap_usd, tvl_usd: r.tvl_usd, multiple: (r.tvl_usd > 0 && r.mcap_usd !== null) ? Math.round((r.mcap_usd / r.tvl_usd) * 1e4) / 1e4 : 0 };
-    });
-    var compsTitle = isCat ? 'Comparables — live ' + cat + ' tokens that price this multiple' : 'Comparables — the largest live-token protocols behind the global median';
+    var comps = isCat ? (DATA.comparables[cat] || []) : (DATA.global_comparables || []);
+    var compsTitle = isCat ? 'Comparables — live ' + cat + ' tokens nearest this multiple' : 'Comparables — live-token protocols nearest the global median';
     var inner = el('div', { class: 'detail-inner' });
     inner.appendChild(el('div', { class: 'detail-head' },
       el('div', null,

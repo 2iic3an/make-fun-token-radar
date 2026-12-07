@@ -185,8 +185,10 @@ export interface RadarData {
   global_multiple: number;
   global_comps: number;
   category_multiples: Record<string, CategoryMultiple>;
-  /** The three largest live-token protocols per category, the comparables behind each multiple. */
+  /** The three live-token protocols per category nearest its median multiple. */
   comparables: Record<string, Comparable[]>;
+  /** The three live-token protocols nearest the global median. */
+  global_comparables: Comparable[];
   rows: RadarRow[];
   live: LiveRow[];
 }
@@ -519,7 +521,10 @@ export function buildRadar(snapshot: Snapshot, model: ModelConstants = MODEL): {
   for (const [key, value] of [...table.byCategory.entries()].sort((a, b) => (a[0] < b[0] ? -1 : 1))) {
     multiplesByCategory[key] = value;
   }
-  // The comparables behind each multiple: the three largest live-token protocols per category.
+  // The comparables behind each multiple: the three live-token protocols in the category whose
+  // FDV/TVL sits nearest the category's median — the protocols the median actually looks like.
+  // A largest-by-market-cap list would let one outlier (a huge token on a tiny TVL) speak for
+  // the whole category; nearest-to-median cannot.
   const comparables: Record<string, Comparable[]> = {};
   const liveByCategory = new Map<string, SnapshotProtocol[]>();
   for (const p of snapshot.protocols) {
@@ -530,11 +535,20 @@ export function buildRadar(snapshot: Snapshot, model: ModelConstants = MODEL): {
     else bucket.push(p);
   }
   for (const [key, bucket] of [...liveByCategory.entries()].sort((a, b) => (a[0] < b[0] ? -1 : 1))) {
+    const target = table.byCategory.get(key)?.multiple ?? table.global.multiple;
     comparables[key] = bucket
-      .sort((a, b) => (b.mcap_usd ?? 0) - (a.mcap_usd ?? 0))
+      .map((p) => ({ p, multiple: p.mcap_usd! / p.tvl_usd }))
+      .sort((a, b) => Math.abs(a.multiple - target) - Math.abs(b.multiple - target) || (b.p.mcap_usd ?? 0) - (a.p.mcap_usd ?? 0))
       .slice(0, 3)
-      .map((p) => ({ name: p.name, mcap_usd: p.mcap_usd!, tvl_usd: p.tvl_usd, multiple: round4(p.mcap_usd! / p.tvl_usd) }));
+      .map(({ p, multiple }) => ({ name: p.name, mcap_usd: p.mcap_usd!, tvl_usd: p.tvl_usd, multiple: round4(multiple) }));
   }
+  // The same, for the global median: the three live-token protocols nearest it.
+  const globalComparables = snapshot.protocols
+    .filter((p) => p.mcap_usd !== null && p.tvl_usd > 0 && p.category !== 'CEX')
+    .map((p) => ({ p, multiple: p.mcap_usd! / p.tvl_usd }))
+    .sort((a, b) => Math.abs(a.multiple - table.global.multiple) - Math.abs(b.multiple - table.global.multiple) || (b.p.mcap_usd ?? 0) - (a.p.mcap_usd ?? 0))
+    .slice(0, 3)
+    .map(({ p, multiple }) => ({ name: p.name, mcap_usd: p.mcap_usd!, tvl_usd: p.tvl_usd, multiple: round4(multiple) }));
   const radar: RadarData = {
     as_of: snapshot.as_of,
     source: snapshot.source,
@@ -549,6 +563,7 @@ export function buildRadar(snapshot: Snapshot, model: ModelConstants = MODEL): {
     global_comps: table.global.comps,
     category_multiples: multiplesByCategory,
     comparables,
+    global_comparables: globalComparables,
     rows: board.map(radarRow),
     live,
   };
