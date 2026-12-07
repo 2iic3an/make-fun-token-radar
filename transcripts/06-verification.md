@@ -15,9 +15,11 @@
   board 200 rows, ranks 1..200, implied non-increasing, 200 distinct values,
   watchlist 40/40, farm steps 6 per row all 20–600 chars, dashboard 3 files
   42,088 bytes with 0 http/https occurrences, screenshots 3 PNGs 1440x900
-  at 202,789 / 210,220 / 199,600 bytes (each <= 512 KiB), dossier 859,247
+  at 202,789 / 210,220 / 199,600 bytes (each <= 512 KiB), dossier 860,487
   bytes (<= 1.5 MiB), text 42,354 bytes (<= 65,536, so the judge reads the
-  whole source), 5,840 words.
+  whole source), 5,840 words. Dossier total 860,487 bytes (the README's
+  earlier 859,247 was measured before the final 2-detail screenshot landed
+  in out/; corrected here and in the README).
 - Dashboard renders offline in headless Chrome from file:// with no network:
   board, detail dialog (hash #p=), filtered view (hash #category=), live tab
   (24 "already trades" rows with FDV/TVL), methodology + category-multiples

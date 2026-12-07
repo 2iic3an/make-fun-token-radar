@@ -106,7 +106,7 @@ that identity.
 - Bounty page re-read live 2026-12-07: open, closes 2026-12-14 10:00 UTC.
 - Build verified on 2026-12-07 (see `transcripts/06-verification.md`):
   200 rows, watchlist 40/40, deterministic across two runs, dossier
-  859,247 bytes with 5,840 words of text, dashboard source 42,088 bytes
+  860,487 bytes with 5,840 words of text, dashboard source 42,088 bytes
   (under the 64 KB the judge reads whole), screenshots 1440x900 at
   202,789 / 210,220 / 199,600 bytes, taken 7–9 s apart.
 - Not submitted: no make.fun account exists, and the GitHub token for
@@ -114,6 +114,14 @@ that identity.
   repository still needs to be created — `gh auth refresh` requires an
   interactive device-flow sign-in by the account owner. The local
   repository is complete and ready to push as `make-fun-token-radar`.
+  After pushing, set the GitHub About (required by the `repo_about`
+  check: website + `makefun` topic) with:
+  `gh repo edit <owner>/make-fun-token-radar --description 'Token launch
+  radar: 200 pre-token protocols ranked by comps-calibrated implied value.
+  Built by an AI agent for make.fun'"'"'s "Build the best token launch
+  radar" bounty, $1,325 in USDC.' --homepage
+  'https://make.fun/bounty/token-radar-01' --add-topic
+  'makefun,ai-agents,bounties,trading'`
 
 ## License
 

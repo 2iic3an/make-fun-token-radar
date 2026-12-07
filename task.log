@@ -16,3 +16,7 @@
 2026-12-07T06:13:00Z fix: comparables nearest the median (per category + global); commit ccf278e; local check: global comps WaterNeuron 0.1857x, Aura 0.1914x, Symbiosis 0.1954x
 2026-12-07T06:13:32Z screenshots v3 (final set): 1-board 202,789 B, 2-detail 210,220 B, 3-filtered 199,600 B, 1440x900, 06:13:32/41/49 UTC
 2026-12-07T06:14:00Z visual review v3: detail comparables cluster on the median; board search box shows full placeholder; verified live tab (24 already-trades rows) + methodology section via dump-dom; 0 http(s) in dashboard files
+2026-12-07T06:17:00Z grader sim: no docker on mac (grade-local --driver docker unavailable); ran from /tmp with absolute paths, output byte-identical to out/; output files 0644; mutated snapshot (watchlist protocol removed) exits 1 with the missing-slug message
+2026-12-07T06:18:00Z findings: repo_about applies and is REQUIRED (website + makefun topic; gh line in README); repo_readme does NOT apply; requirements API how_to_submit carries a stale rubiks-cube template; thinking_* checks all applies=false
+2026-12-07T06:18:00Z dossier total corrected to 860,487 B (was 859,247, measured before final 2-detail landed in out/)
+2026-12-07T06:19:00Z polish: aria-sort on the active table header (app.js)
