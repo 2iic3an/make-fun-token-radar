@@ -102,6 +102,8 @@ main { display: block; }
   padding: 16px 0 12px;
 }
 .field { display: flex; flex-direction: column; gap: 5px; }
+.field.grow { flex: 1 1 240px; }
+.field.grow input[type="search"] { width: 100%; }
 .field label, .field .sub { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--faint); }
 .field input[type="search"], .field select {
   background: var(--panel); color: var(--text); border: 1px solid var(--line);

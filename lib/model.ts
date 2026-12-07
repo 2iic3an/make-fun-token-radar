@@ -283,7 +283,13 @@ export function impliedValue(
   model: ModelConstants = MODEL,
 ): { implied: number; multiple: number; comps: number; source: 'category' | 'global'; growthPct: number; growthMult: number; maturityMult: number; age: number | null } {
   const age = ageDays(asOf, protocol.listed_at);
-  const { multiple, comps, source } = multipleFor(protocol, table, model);
+  const picked = multipleFor(protocol, table, model);
+  // The multiple is rounded to 4 decimals BEFORE it prices the row, so the number board.json
+  // and data.js carry is exactly the number that produced the implied value: the page
+  // recomputes from the same rounded multiple and must land on the same dollar.
+  const multiple = round4(picked.multiple);
+  const comps = picked.comps;
+  const source = picked.source;
   const rawGrowth = finite(protocol.change_7d, 0);
   const growthPct = Math.min(model.growth_cap, Math.max(model.growth_floor, rawGrowth));
   const growthMult = 1 + (growthPct / 100) * model.growth_weight;

@@ -208,7 +208,7 @@
           el('span', { class: 'rank', text: 'RANK ' + r.rank + (isWatchlist(r) ? ' · WATCHLIST' : ' · EARLY') }),
           el('span', { class: 'name', text: r.name }),
           el('span', { class: 'sub', text: (r.category || 'Other') + ' · ' + fmtUsd(r.tvl_usd) + ' TVL' }),
-          el('span', { class: 'val', text: fmtUsd(r.implied_value_usd) + ' ', el('small', { text: 'implied · ' + fmtMult(r.multiple) }) })
+          el('span', { class: 'val' }, fmtUsd(r.implied_value_usd) + ' ', el('small', { text: 'implied · ' + fmtMult(r.multiple) }))
         );
       }))
     );
@@ -217,7 +217,7 @@
   function controls() {
     var categories = Array.from(new Set(DATA.rows.map(function (r) { return r.category || 'Other'; }))).sort();
     var chains = Array.from(new Set(DATA.rows.reduce(function (a, r) { return a.concat(r.chains || []); }, []))).sort();
-    var search = el('input', { type: 'search', id: 'q', placeholder: 'Search name, category or chain', value: state.q, 'aria-label': 'Search the board' });
+    var search = el('input', { type: 'search', id: 'q', placeholder: 'Search the board', value: state.q, 'aria-label': 'Search the board' });
     search.addEventListener('input', function () { state.q = search.value; writeHash(); render(); });
     var cat = el('select', { id: 'category', 'aria-label': 'Filter by category' },
       el('option', { value: 'all', text: 'All categories' }),
@@ -242,7 +242,7 @@
     var pre = el('button', { type: 'button', 'aria-pressed': state.tab === 'pre-token' ? 'true' : 'false', text: 'Pre-token', onclick: function () { state.tab = 'pre-token'; writeHash(); render(); } });
     var live = el('button', { type: 'button', 'aria-pressed': state.tab === 'live' ? 'true' : 'false', text: 'Live token', onclick: function () { state.tab = 'live'; writeHash(); render(); } });
     return el('div', { class: 'controls' },
-      el('div', { class: 'field' }, el('label', { for: 'q', text: 'Search' }), search),
+      el('div', { class: 'field grow' }, el('label', { for: 'q', text: 'Search' }), search),
       el('div', { class: 'field' }, el('label', { for: 'category', text: 'Category' }), cat),
       el('div', { class: 'field' }, el('label', { for: 'chain', text: 'Chain' }), chain),
       el('div', { class: 'field' }, el('label', { for: 'min', text: 'Min TVL' }), min),
@@ -390,7 +390,13 @@
     var recomputed = impliedOf(row, DATA.model);
     var matches = recomputed === row.implied_value_usd;
     var cat = row.category || 'Other';
-    var comps = DATA.comparables[cat] || [];
+    // The comparables behind the multiple: the category's own live tokens when they priced
+    // it, else the largest live-token protocols behind the global median.
+    var isCat = row.multiple_source === 'category';
+    var comps = isCat ? (DATA.comparables[cat] || []) : DATA.live.slice(0, 3).map(function (r) {
+      return { name: r.name, mcap_usd: r.mcap_usd, tvl_usd: r.tvl_usd, multiple: (r.tvl_usd > 0 && r.mcap_usd !== null) ? Math.round((r.mcap_usd / r.tvl_usd) * 1e4) / 1e4 : 0 };
+    });
+    var compsTitle = isCat ? 'Comparables — live ' + cat + ' tokens that price this multiple' : 'Comparables — the largest live-token protocols behind the global median';
     var inner = el('div', { class: 'detail-inner' });
     inner.appendChild(el('div', { class: 'detail-head' },
       el('div', null,
@@ -420,7 +426,7 @@
     ));
     if (comps.length > 0) {
       inner.appendChild(el('section', { class: 'detail-section' },
-        el('h3', { text: 'Comparables — live ' + cat + ' tokens that price this multiple' }),
+        el('h3', { text: compsTitle }),
         el('table', { class: 'mini' },
           el('thead', null, el('tr', null, el('th', { scope: 'col', text: 'Protocol' }), el('th', { scope: 'col', text: 'Market cap' }), el('th', { scope: 'col', text: 'TVL' }), el('th', { scope: 'col', text: 'FDV/TVL' }))),
           el('tbody', null, comps.map(function (c) {
