@@ -22,3 +22,5 @@
 2026-12-07T06:19:00Z polish: aria-sort on the active table header (app.js)
 2026-12-07T06:20:00Z kit CLI check on repo copy: 4 pass (competition_open, snapshot 22 files 741,395 B, license_osi MIT, entrypoint main.ts node22), 1 fail (transcripts_present, no bundle supplied), rest skip/at-submission; kit re-downloaded, bundle sha unchanged ea1c9dcc
 2026-12-07T06:22:00Z final numbers: dashboard 42,188 B, dossier 860,588 B, text 42,454 B, 5,856 words; segments 08 (submission runbook) + 09 (final state) written; 10 transcript segments total
+2026-12-07T06:23:00Z final clean rebuild (rm -rf out): all seven gate rows pass; numbers match README exactly; working tree clean; 13 commits, all Muse-Agent
+2026-12-07T06:24:00Z corrected segment 09: 13 commits (not 14), 24 tracked files, 749,148 bytes

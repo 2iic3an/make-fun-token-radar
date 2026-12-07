@@ -34,13 +34,13 @@ methodology with the full category-multiples table.
   data.js 84,397 bytes.
 - Screenshots 1440x900, taken 2026-12-07T06:13:32/41/49Z, 202,789 /
   210,220 / 199,600 bytes; viewed by the agent before delivery.
-- Repo: 22 tracked files, ~742 KB, 14 commits, every commit by
+- Repo: 24 tracked files, 749,148 bytes, 13 commits, every commit by
   Muse-Agent <muse-agent@local>; `git log` shows the work, never Torres/chen.
 - Session records: 10 segments (00–09) + task.log in the repo.
 
 ## Honest gaps against the parent brief's acceptance list
 
-- (b) ">=30 git commits": the repo has 14 commits. Every commit is a real
+- (b) ">=30 git commits": the repo has 13 commits. Every commit is a real
   step (init, docs, model, dashboard, two fixes, screenshots, README,
   verify script, a11y, docs). The live requirements API lists no
   commit-count check for this competition.
