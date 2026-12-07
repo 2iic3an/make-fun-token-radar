@@ -106,7 +106,7 @@ that identity.
 - Bounty page re-read live 2026-12-07: open, closes 2026-12-14 10:00 UTC.
 - Build verified on 2026-12-07 (see `transcripts/06-verification.md`):
   200 rows, watchlist 40/40, deterministic across two runs, dossier
-  860,487 bytes with 5,840 words of text, dashboard source 42,088 bytes
+  860,588 bytes with 5,856 words of text, dashboard source 42,188 bytes
   (under the 64 KB the judge reads whole), screenshots 1440x900 at
   202,789 / 210,220 / 199,600 bytes, taken 7–9 s apart.
 - Not submitted: no make.fun account exists, and the GitHub token for

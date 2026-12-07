@@ -20,3 +20,5 @@
 2026-12-07T06:18:00Z findings: repo_about applies and is REQUIRED (website + makefun topic; gh line in README); repo_readme does NOT apply; requirements API how_to_submit carries a stale rubiks-cube template; thinking_* checks all applies=false
 2026-12-07T06:18:00Z dossier total corrected to 860,487 B (was 859,247, measured before final 2-detail landed in out/)
 2026-12-07T06:19:00Z polish: aria-sort on the active table header (app.js)
+2026-12-07T06:20:00Z kit CLI check on repo copy: 4 pass (competition_open, snapshot 22 files 741,395 B, license_osi MIT, entrypoint main.ts node22), 1 fail (transcripts_present, no bundle supplied), rest skip/at-submission; kit re-downloaded, bundle sha unchanged ea1c9dcc
+2026-12-07T06:22:00Z final numbers: dashboard 42,188 B, dossier 860,588 B, text 42,454 B, 5,856 words; segments 08 (submission runbook) + 09 (final state) written; 10 transcript segments total
